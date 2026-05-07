@@ -27,7 +27,6 @@
 #include <ctype.h>
 #include <math.h>
 #include <errno.h>
-#include <assert.h>
 #include <alsa/asoundlib.h>
 #include <poll.h>
 #include <stdint.h>
@@ -1703,7 +1702,8 @@ static int sevents(int argc ATTRIBUTE_UNUSED, char *argv[] ATTRIBUTE_UNUSED)
 		if (res >= 0) {
 			printf("Poll ok: %i\n", res);
 			res = snd_mixer_handle_events(handle);
-			assert(res >= 0);
+			if (res < 0)
+				printf("ERR: %s (%d)\n", snd_strerror(res), res);
 		}
 	}
 	snd_mixer_close(handle);
